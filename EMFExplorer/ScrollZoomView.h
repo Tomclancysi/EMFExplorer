@@ -1,5 +1,5 @@
 #pragma once
-
+#include "framework.h"
 using CScrollZoomViewBase = CScrollView;
 
 class CScrollZoomView : public CScrollZoomViewBase

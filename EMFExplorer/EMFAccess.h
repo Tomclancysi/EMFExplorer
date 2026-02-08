@@ -1,6 +1,6 @@
 #ifndef EMF_ACCESS_H
 #define EMF_ACCESS_H
-
+#include "framework.h" // 包含MFC的头文件，感觉是为了给头文件用的。
 #include <memory>
 #include <vector>
 

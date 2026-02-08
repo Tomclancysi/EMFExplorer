@@ -17,10 +17,20 @@
 #define new DEBUG_NEW
 #endif
 
+
+/**
+虚函数	作用	你项目里的用法
+OpenDocumentFile	打开/创建文档的入口（路径为 NULL 表示新建）。	✅ 已重写：在打开前后发 LoadEMFDataEvent，便于主窗口在加载 EMF 时做 UI 或状态处理。
+MatchDocType	根据路径判断“是否已有文档打开”“是否由本模板处理”。	✅ 已重写：把 yesAlreadyOpen 改成 yesAttemptNative，允许同一文件再次打开（重新加载）。
+CreateNewDocument	创建新的 CDocument。	未重写；若要用自己的 Doc 派生类，可在这里 new 你的类。
+CreateNewFrame	创建 Frame/View（一般很少重写）。	未重写。
+SetDefaultTitle	给新文档设默认标题。
+OnUnloadDocument	卸载文档。	未重写。
+ */
 class CEMFDocTemplate : public CSingleDocTemplate
 {
 public:
-	using CSingleDocTemplate::CSingleDocTemplate;
+	using CSingleDocTemplate::CSingleDocTemplate; // 继承父类的构造函数
 public:
 	bool OpenFromClipboardData(const std::vector<emfplus::u8t>& data);
 public:
@@ -167,12 +177,15 @@ BOOL CEMFExplorerApp::InitInstance()
 
 	// Register the application's document templates.  Document templates
 	//  serve as the connection between documents, frame windows and views
+	// 注册文档模板，文档模板作为文档、框架窗口和视图之间的连接。
+	// 文档模板包含文档类、框架窗口类和视图类，用于创建和管理文档、框架窗口和视图。
+	// 文档模板可以有多个，每个文档模板可以有多个文档。
 	CEMFDocTemplate* pDocTemplate;
 	pDocTemplate = new CEMFDocTemplate(
-		IDR_MAINFRAME,
-		RUNTIME_CLASS(CEMFExplorerDoc),
+		IDR_MAINFRAME, // 资源ID，用于创建文档模板时加载资源。
+		RUNTIME_CLASS(CEMFExplorerDoc), // 文档类，用于创建和管理文档。
 		RUNTIME_CLASS(CMainFrame),       // main SDI frame window
-		RUNTIME_CLASS(CEMFExplorerView));
+		RUNTIME_CLASS(CEMFExplorerView)); // 视图类，用于创建和管理视图。
 	if (!pDocTemplate)
 		return FALSE;
 
